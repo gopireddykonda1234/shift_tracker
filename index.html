@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shift Tracker</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Register Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("service-worker.js");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- MAIN APP -->
+    <div id="app">
+
+        <!-- Floating buttons -->
+        <div class="fab-container">
+            <button id="clockInBtn" class="fab">IN</button>
+            <button id="clockOutBtn" class="fab">OUT</button>
+            <button id="holidayBtn" class="fab">H</button>
+        </div>
+
+        <h1 class="title">Shift Tracker</h1>
+
+        <p id="status" class="status">Ready</p>
+
+        <h2 class="section-title">Shift History</h2>
+        <div id="shiftList" class="shift-list"></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" onclick="showTab('home')">Home</button>
+            <button class="nav-btn" onclick="showTab('summary')">Summary</button>
+            <button class="nav-btn" onclick="exportCSV()">CSV</button>
+        </nav>
+    </div>
+
+    <!-- SUMMARY TAB -->
+    <div id="summaryTab" class="tab hidden">
+        <h2 class="title">Monthly Summary</h2>
+        <p id="totalHours">Hours: 0</p>
+        <p id="totalPay">Pay: €0</p>
+
+        <button onclick="backHome()" class="back-btn">Back</button>
+    </div>
+
+    <!-- Logic -->
+    <script src="app.js"></script>
+
+</body>
+</html>
